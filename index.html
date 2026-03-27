@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>114022044 個人履歷</title>
+    <style>
+        :root {
+            --primary-teal: #1cb0b8;
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --text-sub: #666;
+            --border: #e0e0e0;
+        }
+
+        /* 深色模式顏色定義 */
+        .dark-mode {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-sub: #aaaaaa;
+            --border: #333;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            transition: 0.3s;
+        }
+
+        .resume-container {
+            background: var(--card-bg);
+            width: 850px;
+            max-width: 95%;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            display: flex;
+            gap: 40px;
+            position: relative;
+        }
+
+        /* 左側區塊 */
+        .sidebar {
+            flex: 1;
+            text-align: center;
+            border-right: 1px solid var(--border);
+            padding-right: 20px;
+        }
+
+        .avatar-box {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, #1cb0b8 0%, #6a5acd 100%);
+            color: white;
+            font-size: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin: 0 auto 20px;
+            font-weight: bold;
+        }
+
+        .stu-label { font-size: 13px; color: var(--text-sub); margin-bottom: 5px; }
+        .stu-id { font-weight: bold; font-size: 16px; margin-bottom: 20px; color: var(--text-main); }
+
+        /* 右側區塊 */
+        .main-content {
+            flex: 3;
+            color: var(--text-main);
+        }
+
+        h1 { margin: 0; font-size: 32px; color: var(--text-main); }
+        .identity { color: var(--text-sub); margin-bottom: 25px; font-size: 15px; }
+        
+        h3 { 
+            font-size: 18px; 
+            margin: 25px 0 10px; 
+            color: var(--text-main);
+        }
+
+        .section-p { font-size: 15px; line-height: 1.7; color: var(--text-sub); margin-bottom: 20px; }
+
+        /* 技能網格佈局 */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* 按鈕樣式 */
+        .btn-teal {
+            background-color: var(--primary-teal);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        .btn-teal:hover { opacity: 0.9; }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-sub);
+            padding: 8px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-note { margin-left: auto; font-size: 12px; color: #999; }
+
+    </style>
+</head>
+<body>
+
+<div class="resume-container">
+    <div class="sidebar">
+        <div class="avatar-box" style="overflow: hidden; border-radius: 12px;">
+    <img src="images/my-photo.jpg.jpeg" alt="我的照片" style="width: 100%; height: 100%; object-fit: cover;">
+</div>
+        <div class="stu-label">學生編號：</div>
+        <div class="stu-id" id="myID">114022044</div>
+        <button class="btn-teal" onclick="copyText()">複製學號</button>
+    </div>
+
+    <div class="main-content">
+        <h1>林業埕</h1>
+        <div class="identity">第一學年 ● 亞洲大學 ● 在學</div>
+
+        <h3>個人簡介</h3>
+        <p class="section-p">目前正在亞洲大學AI系學習</p>
+
+
+        <h3>學歷</h3>
+        <p class="section-p"><strong>亞洲大學</strong><br>第一學年 (在學) —— 主修：未定</p>
+
+        <div class="grid-container">
+            <div>
+                <h3>技能</h3>
+                <p class="section-p">未知</p>
+            </div>
+            <div>
+                <h3>電腦</h3>
+                <p class="section-p">文書處理 (Word / Excel)</p>
+            </div>
+        </div>
+
+        <h3>聯絡方式</h3>
+        <p class="section-p"><strong>Email</strong><br>lamianlin024@gmail.com</p>
+        <p class="section-p"><strong>電話</strong><br>0123456789</p>
+
+        <div class="footer">
+            <button class="btn-teal" onclick="window.print()">列印 / 另存為 PDF</button>
+            <button class="btn-outline" onclick="toggleTheme()">切換深色模式</button>
+            <div class="footer-note">114022044 個人網頁履歷 / 可編輯</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 複製學號功能
+    function copyText() {
+        const idText = document.getElementById('myID').innerText;
+        navigator.clipboard.writeText(idText).then(() => {
+            alert('學號已複製：' + idText);
+        });
+    }
+
+    // 切換深色模式功能
+    function toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+        const btn = document.querySelector('.btn-outline');
+        if(document.body.classList.contains('dark-mode')) {
+            btn.innerText = '切換淺色模式';
+        } else {
+            btn.innerText = '切換深色模式';
+        }
+    }
+</script>
+
+</body>
+</html>
